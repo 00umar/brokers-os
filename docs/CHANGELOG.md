@@ -5,7 +5,8 @@ A dated record of what changed and why. Newest entries are at the top. Every cha
 ---
 
 ## 2026-11-24
-- **Company data isolation** (`secure_rules.sql`): each company's staff can only reach their own company's data, and nobody can change their own access level. Tested on a throwaway copy built from the repo's SQL (93 checks). **Not yet run on the live database.**
+- **Company data isolation** (`secure_rules.sql`): each company's staff can only reach their own company's data, and nobody can change their own access level. Tested on a throwaway copy built from the repo's SQL (93 checks). **Run on the live database 2026-11-24** by the owner: success, and no staff account was left without a company. Checked afterwards from outside: the new functions and columns exist, and a logged-out visitor sees nothing except the one active listing. Not yet checked while logged in.
+- README now warns that re-running the older SQL files can undo the isolation.
 - Client signup now creates a client account. It was creating an office staff account.
 - GitHub repo description added, and its website link updated to the new address.
 - Repo made public for a job application, at the owner's request. Full history was scanned first: no secret keys, tokens or `.env` files found.
@@ -130,3 +131,4 @@ Record each file here when it is run on the live database, with the date.
 | _unknown_ | `supabase_schema.sql` | |
 | _unknown_ | `migrations_pending.sql` | |
 | before 2026-11-21 (confirmed by checking) | `whatsapp_migration.sql` | |
+| 2026-11-24 | `secure_rules.sql` | Owner |
