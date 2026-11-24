@@ -5,6 +5,8 @@ A dated record of what changed and why. Newest entries are at the top. Every cha
 ---
 
 ## 2026-11-24
+- **Company data isolation** (`secure_rules.sql`): each company's staff can only reach their own company's data, and nobody can change their own access level. Tested on a throwaway copy built from the repo's SQL (93 checks). **Not yet run on the live database.**
+- Client signup now creates a client account. It was creating an office staff account.
 - GitHub repo description added, and its website link updated to the new address.
 - Repo made public for a job application, at the owner's request. Full history was scanned first: no secret keys, tokens or `.env` files found. To be made private again if it isn't needed.
 
