@@ -4,7 +4,14 @@ A dated record of what changed and why. Newest entries are at the top. Every cha
 
 ---
 
+## 2026-11-29 (fixes from the Proofline review of pull request #1)
+- **Clients are kept out of the staff workspace.** A client who opens `/app` is sent to their client portal. Before, they saw the staff menus (empty screens: the database rules already blocked the data).
+- **The staff menu shows nothing to an unrecognised role**, instead of every section. Only admins see everything.
+- **Client signup trims the name** and refuses a name made only of spaces, which left the greeting blank.
+- **Enquiries from signed-in clients always carry their account ID.** The form used to retry without it when saving failed, so the enquiry never appeared in the client's list. Now the client sees an error instead. The `intake_requests.user_id` column is created by `secure_rules.sql`, already run on the live database.
+
 ## 2026-11-24
+- **Client signup fix:** signing up on the client portal now creates a client account. It was creating an office staff account, because the signup trigger wasn't told the role.
 - **Company data isolation** (`secure_rules.sql`): each company's staff can only reach their own company's data, and nobody can change their own access level. Tested on a throwaway copy built from the repo's SQL (93 checks). **Run on the live database 2026-11-24** by the owner: success, and no staff account was left without a company. Checked afterwards from outside: the new functions and columns exist, and a logged-out visitor sees nothing except the one active listing. Not yet checked while logged in.
 - README now warns that re-running the older SQL files can undo the isolation.
 - GitHub repo description added, and its website link updated to the new address.

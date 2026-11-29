@@ -68,6 +68,11 @@ export default function ClientAuth() {
   async function handleSignUp(e: React.FormEvent) {
     e.preventDefault();
 
+    const name = fullName.trim();
+    if (!name) {
+      setError('Please enter your name.');
+      return;
+    }
     if (signupPassword !== confirmPassword) {
       setError('Passwords do not match.');
       return;
@@ -83,6 +88,8 @@ export default function ClientAuth() {
     const { data, error: signUpError } = await supabase.auth.signUp({
       email: signupEmail,
       password: signupPassword,
+      // The signup trigger creates the profile from this; without it clients became office staff
+      options: { data: { full_name: name, role: 'client' } },
     });
 
     if (signUpError) {
@@ -95,7 +102,7 @@ export default function ClientAuth() {
       await supabase.from('profiles').insert({
         id: data.user.id,
         email: signupEmail,
-        full_name: fullName,
+        full_name: name,
         role: 'client',
       });
       await refreshProfile();
