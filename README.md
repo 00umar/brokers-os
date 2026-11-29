@@ -81,10 +81,13 @@ The same two `VITE_` values must be set in **Vercel → Project → Settings →
 | File | What it is | When to run it |
 |---|---|---|
 | [supabase_schema.sql](supabase_schema.sql) | The base tables | Once, on a fresh Supabase project |
-| [migrations_pending.sql](migrations_pending.sql) | Columns and tables added after the base schema | After the schema. It is safe to run more than once. |
+| [migrations_pending.sql](migrations_pending.sql) | Columns and tables added after the base schema | After the schema, and **before** `secure_rules.sql`. |
 | [whatsapp_migration.sql](whatsapp_migration.sql) | WhatsApp lead-capture tables | Before using WhatsApp lead capture |
-| [seed-mock-workers.sql](seed-mock-workers.sql) | Fake field-worker data for demos | Optional, for testing only |
+| [secure_rules.sql](secure_rules.sql) | Company data isolation: the access rules | **Always last.** Run on the live database 2026-11-24. Safe to run again. |
+| [seed-mock-workers.sql](seed-mock-workers.sql) | Fake field-worker data for demos | Test projects only. Resets the demo workers to a known password, so don't run it on the live database. |
 | [seed-demo-social-leads.sql](seed-demo-social-leads.sql) | Demo Instagram/Facebook posts and leads (tagged `demo-`, removal SQL inside) | Optional, for demos only |
+
+> **Security warning:** `supabase_schema.sql`, `migrations_pending.sql` and `seed-mock-workers.sql` contain the old open access rules. Running any of them again on the live database can undo the company isolation. If one has to be run, run `secure_rules.sql` straight after it.
 
 > **Free plan warning:** Supabase pauses free projects after about a week without use. When that happens nobody can log in. Restore the project from the Supabase dashboard, or upgrade to Pro so it never pauses.
 
@@ -138,8 +141,8 @@ The Meta (Facebook/Instagram) verify token still contains the old "765" naming o
 - [ ] **WhatsApp lead capture:** run `whatsapp_migration.sql`, deploy `whatsapp-webhook`, configure it in Meta, test.
 - [ ] **Fill in Company Settings:** company name, contact email, WhatsApp manager number and bank details. Offer letters, payment instructions, the client portal, field worker WhatsApp buttons and staff messages all read from here. Anything not filled in shows "Not set" or a neutral placeholder.
 - [ ] **Public pages are shared by all companies.** `/listings` and `/intake` show every company's listings, and intake requests don't record which company they are for, so these pages carry Brokers OS branding. The proper fix is a public link per company (e.g. `/c/765-realty/listings`).
-- [ ] **Social leads/posts are visible to every company.** Restrict the database rules to the user's own company before real brokers start.
-- [ ] **Run section 14 of `migrations_pending.sql`** (Activity Log, task types).
+- [x] **Company data isolation.** `secure_rules.sql` run on the live database 2026-11-24. Still to do: log in and click through the app, then test with a second company's account.
+- [x] **Section 14 of `migrations_pending.sql`** (Activity Log, task types) is on the live database.
 - [ ] **Create the `listing-images` storage bucket** (Supabase → Storage → New bucket, public). It is still missing on the live database.
 - [ ] **Decide: Company Leads vs Brokerage leads.** They're kept separate for now (B2B vs individuals).
 - [ ] **No TypeScript checker in the project.** Add `typescript` and a `tsconfig.json`, then fix the database type mismatch so real type checks can run.

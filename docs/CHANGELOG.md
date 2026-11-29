@@ -6,8 +6,13 @@ A dated record of what changed and why. Newest entries are at the top. Every cha
 
 ## 2026-11-24
 - **Client signup fix:** signing up on the client portal now creates a client account. It was creating an office staff account, because the signup trigger wasn't told the role.
+- **Company data isolation** (`secure_rules.sql`): each company's staff can only reach their own company's data, and nobody can change their own access level. Tested on a throwaway copy built from the repo's SQL (93 checks). **Run on the live database 2026-11-24** by the owner: success, and no staff account was left without a company. Checked afterwards from outside: the new functions and columns exist, and a logged-out visitor sees nothing except the one active listing. Not yet checked while logged in.
+- README now warns that re-running the older SQL files can undo the isolation.
 - GitHub repo description added, and its website link updated to the new address.
-- Repo made public for a job application, at the owner's request. Full history was scanned first: no secret keys, tokens or `.env` files found. To be made private again if it isn't needed.
+- Repo made public for a job application, at the owner's request. Full history was scanned first: no secret keys, tokens or `.env` files found.
+- **Repo made private again the same day**, because the application works with a private repo. It had 0 forks and 0 stars while public. The live site links did not change.
+- **Repo made public again** by the owner, because the job application needed it. This was safe to do by then: the database security rules had already been run, so the published rules show how data is protected, not an open hole.
+- The client signup fix is kept in its own pull request (#1), not in this merge.
 
 ## 2026-11-22 (Team Task pop-up)
 - **Team Tasks now open their own pop-up** instead of sending people into the full Brokerage deal manager. The deal pop-up is for the person handling the deal (stages, payment, offer letters). The task pop-up is for the person doing one job:
@@ -128,3 +133,4 @@ Record each file here when it is run on the live database, with the date.
 | _unknown_ | `supabase_schema.sql` | |
 | _unknown_ | `migrations_pending.sql` | |
 | before 2026-11-21 (confirmed by checking) | `whatsapp_migration.sql` | |
+| 2026-11-24 | `secure_rules.sql` | Owner |
