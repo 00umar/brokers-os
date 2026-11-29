@@ -47,7 +47,8 @@ export function RootLayout() {
       if (allowed && allowed.length > 0) return allNavItems.filter(i => allowed.includes(i.key));
       return allNavItems;
     }
-    return allNavItems; // admin sees everything
+    if (role === 'admin' || profile?.is_super_admin) return allNavItems;
+    return []; // unknown roles see no staff sections
   })();
 
   const closeMobile = () => setMobileOpen(false);

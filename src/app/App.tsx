@@ -34,6 +34,9 @@ function ProtectedRoutes() {
 
   if (!user) return <Navigate to="/login" replace />;
 
+  // The staff workspace is for staff only: clients go to their own portal
+  if (profile?.role === 'client') return <Navigate to="/client/dashboard" replace />;
+
   // Block pending or suspended accounts — only applies once status column exists
   if (profile?.status && profile.status !== 'active') {
     return <PendingApproval status={profile.status} />;

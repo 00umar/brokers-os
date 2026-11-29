@@ -88,16 +88,11 @@ export function IntakeForm() {
       company: form.company || null,
     };
 
-    // Include user_id if logged in as a client (links inquiry to their account)
+    // Signed-in clients: link the inquiry to their account so it shows in their portal.
+    // No silent retry without it, or the inquiry would never appear in their list.
     const payload = user?.id ? { ...basePayload, user_id: user.id } : basePayload;
 
-    let { error: submitError } = await supabase.from('intake_requests').insert(payload);
-
-    if (submitError && user?.id) {
-      // user_id column may not exist yet — retry without it
-      const result = await supabase.from('intake_requests').insert(basePayload);
-      submitError = result.error;
-    }
+    const { error: submitError } = await supabase.from('intake_requests').insert(payload);
 
     setLoading(false);
     if (submitError) {
